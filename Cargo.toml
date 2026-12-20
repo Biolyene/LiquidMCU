@@ -1,0 +1,34 @@
+[workspace]
+members = ["crates/liquid-core", "crates/liquid-ffi"]
+resolver = "2"
+
+[workspace.package]
+version = "0.7.0"
+edition = "2021"
+license = "MIT"
+authors = ["TEE YOKKY"]
+
+[package]
+name = "liquidmcu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+liquid-core = { path = "crates/liquid-core" }
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = "debuginfo"
+
+[profile.dev]
+panic = "abort"
+
+# ESP32-P4 training favors compute throughput over minimum flash size.
+[profile.fast]
+inherits = "release"
+opt-level = 3
