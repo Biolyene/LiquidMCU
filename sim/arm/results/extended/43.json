@@ -1,0 +1,14 @@
+{
+  "max_abs_rail_m": 1.4557415346263256,
+  "max_abs_force_N": 95.0,
+  "final_error_deg": 0.001523267928340427,
+  "start_to_1s_stable_s": 4.47,
+  "push_recovery_s": null,
+  "release_from_down_deg": 4.2808559811646774e-05,
+  "drop_recovery_s": 4.01,
+  "final_2s_stable": true,
+  "pass": false,
+  "seed": 43,
+  "sha256": "021c6e159f385ed602c85e8ab2be6e31b0db55c5ea9bb725db7cd0f0669d1521",
+  "policy_frozen": true
+}
