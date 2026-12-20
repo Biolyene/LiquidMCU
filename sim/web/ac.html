@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiquidMCU · Actor–Critic</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ac.css">
+<header><div class="wrap">
+  <strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#076b5a"/><path d="M5 17H10L13 8L18 24L21 14L23 17H27" stroke="#fff" stroke-width="2.3" fill="none" stroke-linejoin="round"/></svg>LiquidMCU <em> / </em> <small>板端强化学习</small></strong>
+  <div id="status">正在加载引擎</div>
+</div></header>
+<main class="wrap">
+
+ <div class="heading"><div><div class="tag">LIQUIDMCU &nbsp; / &nbsp; ACTOR–CRITIC</div>
+ <h1>从零推力学会平衡</h1></div>
+ <div class="actions"><label>探索种子 <select id="seed"><option>17</option><option>29</option><option>43</option></select></label>
+ <button class="primary" disabled id="start">开始训练</button></div></div>
+ <section id="telemetry">
+ <div><small>训练交互</small><b id="samples">0 / 3840</b></div>
+ <div><small>策略更新</small><b id="updates">0 / 40</b></div>
+ <div><small>最近一次更新</small><b id="cost">—</b></div>
+ <div><small>当前回合累计奖励</small><b id="reward">—</b></div>
+ </section>
+ <div id="rail"><div id="progress"></div></div>
+ <p id="hint" aria-live="polite">MuJoCo 提供四个状态量。P4 独立计算奖励、探索动作并更新策略。</p>
+ <div class="layout"><section>
+ <div class="top"><b id="panel">小车倒立摆 · MuJoCo</b><code id="time">0.00 s</code></div>
+   <svg id="scene" class="scene" viewBox="0 0 700 340" role="img" aria-label="实时小车倒立摆">
+    <defs>
+     <pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d5dedb"/></pattern>
+     <pattern id="tick" width="32" height="10" patternUnits="userSpaceOnUse"><path d="M0 0v9M16 0v5" stroke="#8ca7a0" stroke-width="2"/></pattern>
+    </defs>
+    <rect width="700" height="340" fill="url(#dot)"/>
+    <path d="M350 30v265" stroke="#afc7c1" stroke-dasharray="4 5"/>
+    <rect x="30" width="640" y="269" height="5" rx="2" fill="#354c4a"/>
+    <rect x="30" width="640" y="278" height="10" fill="url(#tick)"/>
+    <g text-anchor="middle" fill="#58716f" font-size="14" font-family="monospace"><text x="94" y="312">−0.8 m</text><text x="350" y="312">0</text><text x="606" y="312">+0.8 m</text></g>
+    <g id="cart" transform="translate(350,225)">
+     <g fill="#263d3a" stroke="#f5f8f7" stroke-width="4"><circle cx="-24" cy="32" r="13"/><circle cx="24" cy="32" r="13"/></g>
+     <rect x="-48" y="-3" width="96" height="32" rx="8" fill="#086b5a"/>
+     <path d="M-37 11h17m40 0h17" stroke="#8ad8bd" stroke-width="3"/>
+     <g id="arm"><path d="M0 0V-160" stroke="#233f3a" stroke-width="9"/><circle cy="-160" r="17" fill="#e8703f" stroke="#ffdfc7" stroke-width="5"/></g>
+     <circle r="10" fill="#fff" stroke="#1d403a" stroke-width="5"/>
+     <path id="impulse" fill="#e8703f" d="M-130 9h50v-8l18 12-18 12v-8h-50Z" visibility="hidden"/>
+    </g>
+   </svg>
+
+ <div class="controls"><select id="which" disabled aria-label="回放选择"></select>
+ <button id="replay" disabled>回放实测</button><small id="force">推力 —</small></div>
+ </section>
+ <section class="stats"><div class="top"><b>无探索复测</b><small>恒力与冲击</small></div>
+ <div id="scores"></div>
+ <p id="verify">复测时冻结 Actor 和 Critic，逐位核对参数。</p></section></div>
+ <section class="comparison">
+ <div class="top"><b>冻结策略对照</b><small>每项上限 10 秒</small></div>
+ <table><thead><tr><th>测试环境</th><th>初始</th><th>训练后</th><th>摆角 RMS</th><th>末 2 秒平均绝对位移</th></tr></thead>
+ <tbody id="results"></tbody></table></section>
+ <footer>初始摆角 ±0.12 rad。测试扰动为 ±0.4 N 恒力，第 4 秒叠加同向 4 N 冲击 80 ms。训练只用无外力短片段。</footer>
+ </main><script type="module" src="/ac_app.mjs"></script>

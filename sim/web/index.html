@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiquidMCU · 双端仿真</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<header><div class="wrap">
+  <strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#076b5a"/><path d="M5 17H10L13 8L18 24L21 14L23 17H27" stroke="#fff" stroke-width="2.3" fill="none" stroke-linejoin="round"/></svg>LiquidMCU <em> / </em> <small>在线学习</small></strong>
+  <div id="status">正在加载引擎</div>
+</div></header>
+<main class="wrap">
+ <div class="heading"><div><div class="tag" id="tag">LIQUIDMCU 0.3 &nbsp; / &nbsp; MUJOCO</div><h1 id="title">倒立摆在线校准</h1></div><a target="_blank" rel="noopener" id="other" href="/p4">打开 P4 控制端 ↗</a></div>
+ <section id="training" hidden>
+   <label>训练方式 <select id="method">
+     <option value="8-all">全网 · 8 帧截断反传</option>
+     <option value="8-head">仅更新输出层 · 8 帧</option>
+     <option value="1000-all">全网 · 1,000 帧完整反传</option>
+     <option value="1-all">全网 · 逐帧反传</option>
+   </select></label>
+   <span id="changes">参数变化待测</span>
+   <small>脚本提供 +0.4 N 恒力标签，P4 计算目标并更新权重。冻结复测不使用标签。</small>
+ </section>
+ <section id="telemetry" hidden>
+   <div><small>板上推理</small><b id="ti">—</b></div>
+   <div><small>最近一次 SGD</small><b id="tl">—</b></div>
+   <div><small>串口往返</small><b id="tr">—</b></div>
+   <div><small>最后一次训练损失</small><b id="te">—</b></div>
+ </section>
+ <section class="stages" aria-label="实验进度">
+   <div id="stage0"><b>01　原始权重</b><span>有冲击 · 无标签</span></div>
+   <div id="stage1"><b>02　P4 在线学习</b><span>有标签 · 每帧 SGD</span></div>
+   <div id="stage2"><b>03　冻结复测</b><span>有冲击 · 无标签</span></div>
+ </section>
+ <div class="layout">
+  <section>
+   <div class="top"><b id="panel">MuJoCo 4.0.1</b><code id="time">0.00 s</code></div>
+   <svg id="scene" class="scene" viewBox="0 0 700 340" role="img" aria-label="实时小车倒立摆">
+    <defs>
+     <pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d5dedb"/></pattern>
+     <pattern id="tick" width="32" height="10" patternUnits="userSpaceOnUse"><path d="M0 0v9M16 0v5" stroke="#8ca7a0" stroke-width="2"/></pattern>
+    </defs>
+    <rect width="700" height="340" fill="url(#dot)"/>
+    <path d="M350 30v265" stroke="#afc7c1" stroke-dasharray="4 5"/>
+    <rect x="30" width="640" y="269" height="5" rx="2" fill="#354c4a"/>
+    <rect x="30" width="640" y="278" height="10" fill="url(#tick)"/>
+    <g text-anchor="middle" fill="#58716f" font-size="14" font-family="monospace"><text x="94" y="312">−0.8 m</text><text x="350" y="312">0</text><text x="606" y="312">+0.8 m</text></g>
+    <g id="cart" transform="translate(350,225)">
+     <g fill="#263d3a" stroke="#f5f8f7" stroke-width="4"><circle cx="-24" cy="32" r="13"/><circle cx="24" cy="32" r="13"/></g>
+     <rect x="-48" y="-3" width="96" height="32" rx="8" fill="#086b5a"/>
+     <path d="M-37 11h17m40 0h17" stroke="#8ad8bd" stroke-width="3"/>
+     <g id="arm"><path d="M0 0V-160" stroke="#233f3a" stroke-width="9"/><circle cy="-160" r="17" fill="#e8703f" stroke="#ffdfc7" stroke-width="5"/></g>
+     <circle r="10" fill="#fff" stroke="#1d403a" stroke-width="5"/>
+     <path id="impulse" fill="#e8703f" d="M-130 9h50v-8l18 12-18 12v-8h-50Z" visibility="hidden"/>
+    </g>
+   </svg>
+   <div id="terminal" hidden><div>ESP32-P4 &nbsp; / &nbsp; UART0</div><pre id="log">等待固件启动…</pre></div>
+   <div class="controls" id="controls">
+    <button id="play" class="primary" disabled>开始实验</button><span id="phase">恒定外力 +0.4 N</span><button id="reset">复位</button>
+   </div>
+   <div id="meta" hidden>Rust CfC &nbsp;·&nbsp; FP32 &nbsp;·&nbsp; 3 输入 / 8 隐状态 / 2 输出</div>
+  </section>
+  <section class="stats"><div class="top"><b>实时读数</b><code id="frame">#00000</code></div><div id="metrics"></div></section>
+ </div>
+ <section id="compare" class="history">
+  <div class="top"><b>同一扰动下的对照</b><small>误差越小越好</small></div>
+  <table><thead><tr><th>指标</th><th>原始权重</th><th>冻结复测</th></tr></thead>
+  <tbody><tr><td>补偿力均方根误差</td><td id="r0">—</td><td id="r2">—</td></tr>
+  <tr><td>末 2 秒平均绝对位移</td><td id="p0">—</td><td id="p2">—</td></tr>
+  <tr><td>摆角均方根</td><td id="a0">—</td><td id="a2">—</td></tr></tbody></table>
+ </section>
+ <section class="history">
+  <div class="top"><b id="chartTitle">摆杆角度</b><small>最近 5 秒 · 仿真时间</small></div>
+  <svg viewBox="0 0 960 104" class="chart" preserveAspectRatio="none"><path d="M0 52H960" stroke="#b2c5c1" stroke-dasharray="4 5"/><polyline id="trace" stroke="#07836a" fill="none" stroke-width="2.6" vector-effect="non-scaling-stroke"/></svg>
+ </section>
+ <footer><span id="hint">正在初始化…</span><code>Δt 10 ms</code></footer>
+</main>
+<script type="module" src="/app.mjs"></script>
+</html>

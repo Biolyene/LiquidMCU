@@ -1,0 +1,14 @@
+select{border:1px solid #c5d8d2;color:#18483c;background:white;padding:10px;border-radius:9px;font:inherit}
+.actions,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#rail,.track{background:#dce9e3;border-radius:6px;overflow:hidden}
+#progress,.track i{display:block;background:#0b876b;height:7px;width:0;transition:width .15s}
+#hint{color:#3f655c;line-height:1.6}
+#force{margin-left:auto}
+#scores{padding:8px 22px;flex:1;display:flex;flex-direction:column;justify-content:space-around}
+#scores .row{min-height:45px;display:grid;grid-template-columns:66px 1fr 66px;font-size:14px}
+#scores code{text-align:right;color:#18483c}
+#verify{padding:14px 22px;color:#236855;margin:0;background:#f1faf4;line-height:1.5;font-size:14px}
+.comparison{margin-top:18px}
+#telemetry b{font-size:clamp(15px,2vw,21px)}
+#which{max-width:100%}
+@media(max-width:720px){.heading{flex-wrap:wrap}.layout{grid-template-columns:1fr}.actions,.controls{gap:6px}.controls{padding:12px}select{font-size:13px}th,td{padding:7px 4px}#telemetry div{padding:12px}}

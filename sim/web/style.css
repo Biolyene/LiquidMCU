@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f3;color:#18332e;font:15px "Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{width:min(1100px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #dde6e1}
+header .wrap,.heading,.top,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:68px}
+strong{display:flex;align-items:center;gap:11px;font-size:20px;letter-spacing:-.6px}
+strong em{color:#bccfc9;font-weight:400}
+small,footer{font-size:14px;color:#5c736d;font-weight:400}
+#status{font-size:13px;color:#815120;background:#fff2d6;padding:6px 13px;border-radius:20px}
+#status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:2px}
+#status.ok{color:#076b5a;background:#ddf5e9}
+.heading{margin:34px 0 22px}
+.tag{color:#117562;font:600 12px Consolas,monospace;letter-spacing:1.8px}
+h1{font-size:clamp(24px,3vw,34px);margin:6px 0 0;letter-spacing:-.8px}
+a,button{border:1px solid #d3dfda;color:#24473f;background:white;border-radius:9px;padding:11px 18px;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+a:hover,button:hover{background:#e9f3ef}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:#086b5a;color:white;border-color:#086b5a;min-width:106px}
+.primary:hover{background:#08584b}
+.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);gap:18px}
+section{background:white;border-radius:16px;border:1px solid #dce5e0;overflow:hidden;box-shadow:0 3px 6px #19372e04}
+.top{height:54px;padding:0 23px;border-bottom:1px solid #e9eeeb}
+code,pre,.value{font-family:Consolas,monospace}
+code{color:#58716c}
+.scene{width:100%;display:block;background:#f8fbf9}
+.controls,#meta{padding:17px 22px;border-top:1px solid #edf1ef}
+.controls{display:flex;gap:10px}
+#reset{margin-left:auto}
+.stats{display:flex;flex-direction:column}
+#metrics{display:grid;flex:1;padding:0 23px}
+.row{border-bottom:1px solid #edf1ef;color:#5b706c;min-height:58px}
+.row:last-child{border:none}
+.value{font-size:23px;color:#193931;font-weight:600}
+.value small{font-size:13px;font-weight:400}
+.row:last-child .value{color:#05715b}
+.history{margin-top:18px}
+.history .top{border:none}
+.chart{height:105px;width:calc(100% - 46px);margin:0 23px 14px}
+footer{padding:18px 0 32px}
+#terminal{background:#112b29;color:#7ad4b6;padding:26px 24px;font:14px Consolas,monospace}
+pre{height:240px;line-height:24px;overflow:hidden;margin:18px 0 0;color:#e5f7ee;font-size:clamp(11px,1.5vw,16px)}
+[hidden]{display:none!important}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.heading{margin:24px 0 16px}strong small,strong em{display:none}.controls{padding:12px;gap:6px}a,button{font-size:13px;padding:10px}.primary{min-width:86px}footer code{display:none}.value{font-size:20px}pre{font-size:12px}#terminal{padding:20px 12px}}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
+.stages>div{padding:14px 21px;color:#566d65;border-bottom:3px solid transparent}
+.stages span{display:block;font-size:13px;margin-top:3px}
+.stages .active{background:#e2f5ec;color:#076554;border-color:#07836a}
+.controls{align-items:center}
+#phase{font-size:14px;color:#70501e}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 22px;border-top:1px solid #edf1ef}
+th{color:#536b64;font-size:14px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td:last-child{color:#067664;font-weight:600}
+@media(max-width:680px){.stages>div{padding:10px;font-size:13px}.stages span{font-size:11px}td,th{padding:8px;font-size:12px}#phase{font-size:12px}}
+
+#telemetry{margin:0 0 18px;display:grid;grid-template-columns:repeat(4,1fr);background:#123e37}
+#telemetry div{padding:14px 21px}
+#telemetry b{display:block;color:#f3faf6;font:600 21px Consolas,monospace;margin-top:5px}
+#telemetry small{color:#a4dacb;font-size:13px}
+@media(max-width:680px){#telemetry{grid-template-columns:1fr 1fr}#telemetry b{font-size:17px}#telemetry div{padding:10px}}
+
+#training{margin-bottom:12px;padding:14px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+#training select{font:inherit;margin-left:6px;border:1px solid #c6dcd6;color:#16443c;border-radius:7px;padding:7px;background:white}
+#changes{font-weight:600;color:#076b5a}
+#training small{flex-basis:100%}
+#training[hidden]{display:none}
