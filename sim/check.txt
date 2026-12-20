@@ -1,0 +1,9 @@
+[esp_emu::machine] ROM ELF: 2095 symbols loaded
+[esp_emu::machine] ROM ELF loaded, 14 functions patched for interception
+[esp_emu::loader::image] ESP image: 3 segments, entry=0x4FFAB2CA, chip_id=0x0012
+[esp_emu::machine] CPU reset: PC=0x4FFAB2CA, SP=0x4FFBCFC0
+MuJoCo 4.0.1 ESP-EMU ESP32-P4 • 100 Hz simulated, SI units
+{"mode":0,"updates":0,"bias":-0.095481,"firstDelta":0.2545,"lastLoss":0,"rmseN":0.32602697906768396,"meanAbsCartLast2s":0.1254053426243501,"angleRmsDeg":0.936629458087876,"peakRad":0.11951504029046209}
+{"mode":1,"updates":1000,"bias":-0.214077,"firstDelta":0.2545,"lastLoss":0,"rmseN":0.07164295659728173,"meanAbsCartLast2s":0.00030123043792261754,"angleRmsDeg":0.8344116633844709,"peakRad":0.11951504029046209}
+{"mode":2,"updates":1000,"bias":-0.214077,"firstDelta":-0.1569,"lastLoss":0,"rmseN":0.08421828898760639,"meanAbsCartLast2s":0.009724292875369278,"angleRmsDeg":0.9064699505858429,"peakRad":0.11955702559982692}
+PASS: 3000 closed-loop frames; 1000 P4 updates; frozen replay and restart.
