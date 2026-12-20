@@ -1,0 +1,11 @@
+Training 10/40 : 960 transitions
+Training 20/40 : 1920 transitions
+Training 30/40 : 2880 transitions
+Training 40/40 : 3840 transitions
+Frozen: changed actor 129/132, critic 15/15
+trial 0 peak after t=4: 0.0090 m 0.091 deg; end -0.00006 m 0.0006 deg
+trial 1 peak after t=4: 0.0349 m 1.959 deg; end -0.00005 m 0.0043 deg
+trial 2 peak after t=4: 0.0253 m 2.117 deg; end -0.00008 m -0.0030 deg
+trial 3 peak after t=4: 0.2150 m 3.241 deg; end 0.00011 m -0.0269 deg
+trial 4 peak after t=4: 0.2284 m 3.357 deg; end -0.00023 m 0.0282 deg
+PASS: 5 trials / 11.2 s each, 147 frozen parameters

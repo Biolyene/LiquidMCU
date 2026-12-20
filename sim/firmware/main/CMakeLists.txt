@@ -1,0 +1,6 @@
+if(NOT IDF_TARGET STREQUAL "esp32p4")
+    message(FATAL_ERROR "Select esp32p4")
+endif()
+set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
+idf_component_register(SRCS "main.c" PRIV_REQUIRES esp_driver_uart esp_timer INCLUDE_DIRS "${ROOT}/bindings/c" "${ROOT}/examples")
+target_link_libraries(${COMPONENT_LIB} PRIVATE "${ROOT}/lib/riscv32imafc-unknown-none-elf/libliquidmcu.a")

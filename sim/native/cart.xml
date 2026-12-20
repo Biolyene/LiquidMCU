@@ -1,0 +1,78 @@
+<mujoco model="LiquidMCU | Cart-pole">
+  <option timestep="0.002" integrator="RK4" gravity="0 0 -9.81"/>
+  <statistic center="0 0 .18" extent="2"/>
+  <visual>
+    <global fovy="33"/>
+    <quality shadowsize="2048" numslices="48" numstacks="24" offsamples="4"/>
+    <map znear=".005" zfar="28" fogstart="2" fogend="5" shadowscale="1.4"/>
+    <rgba fog=".055 .095 .15 1"/>
+    <headlight ambient=".38 .40 .45" diffuse=".45 .45 .44" specular=".65 .66 .70"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".015 .032 .065" rgb2=".055 .095 .15" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".105 .16 .213" rgb2=".11 .17 .225" mark="edge" markrgb=".155 .22 .28"/>
+    <material name="ground" texture="grid" texuniform="true" texrepeat="2 2" reflectance=".12" specular=".12"/>
+    <material name="charcoal" rgba=".065 .098 .146 1" shininess=".5" specular=".35"/>
+    <material name="frame" rgba=".19 .26 .34 1" shininess=".6" specular=".42"/>
+    <material name="steel" rgba=".64 .78 .84 1" specular=".8" shininess=".45"/>
+    <material name="cyan" rgba=".018 .64 .63 1" shininess=".52" specular=".62"/>
+    <material name="amber" rgba=".99 .35 .046 1" shininess=".42" specular=".45"/>
+    <material name="marker" rgba=".17 .93 .84 1" emission=".32"/>
+  </asset>
+  <default>
+    <geom type="box" material="frame" contype="0" conaffinity="0" mass="0"/>
+  </default>
+  <worldbody>
+    <light pos="-.9 -1.1 2.6" dir=".34 .38 -1" cutoff="44" diffuse=".69 .65 .60" specular=".62 .58 .53"/>
+    <light pos=".7 1.2 1.6" dir="-.45 -1 -1" diffuse=".42 .56 .72" specular=".5 .62 .78" castshadow="false"/>
+    <geom type="plane" pos="0 0 -.155" size="0 0 .05" material="ground"/>
+    <geom pos="0 0 -.109" size="1.035 .107 .023" material="charcoal"/>
+    <geom pos="0 -.108 -.103" size="1.033 .002 .004" material="frame"/>
+    <geom pos="0 0 -.079" size=".989 .074 .008"/>
+    <geom type="cylinder" fromto="-.975 -.048 -.06 .975 -.048 -.06" size=".011" material="steel"/>
+    <geom type="cylinder" fromto="-.975 .048 -.06 .975 .048 -.06" size=".011" material="steel"/>
+    <replicate count="2" offset="1.96 0 0">
+      <geom pos="-.98 0 -.137" size=".053 .124 .018" material="charcoal"/>
+      <geom pos="-.98 0 -.06" size=".043 .101 .036"/>
+      <geom pos="-.98 0 -.019" size=".043 .101 .006" material="amber"/>
+      <geom pos="-.98 0 -.01" size=".021 .061 .004" material="charcoal"/>
+    </replicate>
+    <replicate count="37" offset=".05 0 0">
+      <geom pos="-.9 -.09 -.084" size=".001 .008 .0015" material="steel"/>
+    </replicate>
+    <replicate count="9" offset=".2 0 0">
+      <geom pos="-.8 -.09 -.083" size=".002 .015 .002" material="steel"/>
+    </replicate>
+    <geom pos="0 -.11 -.109" size=".009 .003 .022" material="marker"/>
+    <geom pos="0 -.185 -.154" size=".002 .054 .0006" material="marker"/>
+    <body name="cart">
+      <joint name="rail" type="slide" axis="1 0 0" damping=".04"/>
+      <!-- This inertial box and the two pole masses match the original controller. -->
+      <geom size=".09 .06 .04" mass="1" material="cyan"/>
+      <geom pos="0 0 -.039" size=".108 .077 .009" material="charcoal"/>
+      <geom pos="0 0 .033" size=".108 .077 .008" material="steel"/>
+      <geom pos="0 -.063 .001" size=".094 .009 .027" material="cyan"/>
+      <geom pos="0 -.073 -.002" size=".058 .003 .014" material="charcoal"/>
+      <geom pos="0 -.077 -.002" size=".036 .002 .0035" material="marker"/>
+      <geom pos="0 0 .044" size=".042 .052 .007" material="charcoal"/>
+      <geom type="cylinder" fromto="0 -.074 .04 0 .074 .04" size=".028" material="frame"/>
+      <geom type="cylinder" fromto="0 -.079 .04 0 -.074 .04" size=".019" material="steel"/>
+      <geom type="cylinder" fromto="0 -.082 .04 0 -.079 .04" size=".011" material="amber"/>
+      <replicate count="2" offset=".15 0 0">
+        <geom type="cylinder" fromto="-.075 -.076 -.002 -.075 -.073 -.002" size=".006" material="steel"/>
+        <geom pos="-.075 0 -.046" size=".018 .064 .008" material="frame"/>
+      </replicate>
+      <body name="pole" pos="0 0 .04">
+        <joint name="hinge" type="hinge" axis="0 1 0" damping=".001"/>
+        <geom type="capsule" fromto="0 0 0 0 0 .5" size=".009" mass=".02" material="steel"/>
+        <geom type="cylinder" fromto="0 0 .02 0 0 .09" size=".013" material="charcoal"/>
+        <geom type="cylinder" fromto="0 0 .085 0 0 .096" size=".0135" material="amber"/>
+        <geom type="cylinder" fromto="0 0 .43 0 0 .468" size=".013" material="frame"/>
+        <geom type="sphere" pos="0 0 .5" size=".03" mass=".08" rgba="0 0 0 0"/>
+        <geom name="handle" type="sphere" pos="0 0 .5" size=".041" material="amber"/>
+        <geom type="cylinder" size=".0413 .003" pos="0 0 .5" material="charcoal"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator><motor joint="rail" ctrllimited="true" ctrlrange="-15 15"/></actuator>
+</mujoco>
