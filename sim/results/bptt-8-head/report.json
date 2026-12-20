@@ -1,0 +1,152 @@
+{
+  "checkpoints": [
+    {
+      "window": 8,
+      "full": false,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "port": "COM3",
+      "revision": 103,
+      "hz": 360000000,
+      "arena": 56656,
+      "updates": 0,
+      "uptime_ms": 31192
+    },
+    {
+      "window": 8,
+      "full": false,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        18
+      ],
+      "port": "COM3",
+      "revision": 103,
+      "hz": 360000000,
+      "arena": 56656,
+      "updates": 125,
+      "uptime_ms": 35108
+    },
+    {
+      "window": 8,
+      "full": false,
+      "changed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        18
+      ],
+      "port": "COM3",
+      "revision": 103,
+      "hz": 360000000,
+      "arena": 56656,
+      "updates": 125,
+      "uptime_ms": 38585
+    }
+  ],
+  "board": {
+    "window": 8,
+    "full": false,
+    "changed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "port": "COM3",
+    "revision": 103,
+    "hz": 360000000,
+    "arena": 56656,
+    "updates": 0,
+    "uptime_ms": 27702
+  },
+  "final": {
+    "window": 8,
+    "full": false,
+    "changed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      18
+    ],
+    "port": "COM3",
+    "revision": 103,
+    "hz": 360000000,
+    "arena": 56656,
+    "updates": 125,
+    "uptime_ms": 38598
+  },
+  "mujoco": "4.0.1",
+  "seconds": 10.698304999999891,
+  "frames": 3000,
+  "stages": [
+    {
+      "mode": 0,
+      "updates": 0,
+      "bias": -0.095481,
+      "firstDelta": 0.2545,
+      "rmseN": 0.32602697906768396,
+      "meanAbsCartLast2s": 0.1254053426243501,
+      "angleRmsDeg": 0.936629458087876,
+      "peakRad": 0.11951504029046209
+    },
+    {
+      "mode": 1,
+      "updates": 125,
+      "bias": -0.218239,
+      "firstDelta": 0.2545,
+      "rmseN": 0.14812448605818,
+      "meanAbsCartLast2s": 0.0014262734138995887,
+      "angleRmsDeg": 0.8664605590152084,
+      "peakRad": 0.11951504029046209
+    },
+    {
+      "mode": 2,
+      "updates": 125,
+      "bias": -0.218239,
+      "firstDelta": -0.1436,
+      "rmseN": 0.0873629386524972,
+      "meanAbsCartLast2s": 0.008899822659800062,
+      "angleRmsDeg": 0.90323611910387,
+      "peakRad": 0.11955566860348661
+    }
+  ],
+  "infer_us": {
+    "count": 3000,
+    "median": 39.13611111111111,
+    "p95": 39.55277777777778,
+    "mean": 39.18822685185185,
+    "maximum": 46.33611111111111
+  },
+  "sgd_us": {
+    "count": 125,
+    "median": 691.7694444444444,
+    "p95": 697.6416666666667,
+    "mean": 692.1437111111111,
+    "maximum": 699.2972222222222
+  },
+  "rtt_ms": {
+    "count": 3000,
+    "median": 3.03385,
+    "p95": 3.725,
+    "mean": 3.0678389,
+    "maximum": 7.5808
+  },
+  "over_10ms": 0,
+  "trace_sha256": "3b75b899137e7f9e76995bacec2e5c13fc79612022d75962f21c550bcd15c2dd"
+}

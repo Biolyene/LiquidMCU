@@ -1,0 +1,76 @@
+{
+  "board": {
+    "port": "COM3",
+    "revision": 103,
+    "hz": 360000000,
+    "arena": 196,
+    "updates": 1,
+    "uptime_ms": 5871
+  },
+  "final": {
+    "port": "COM3",
+    "revision": 103,
+    "hz": 360000000,
+    "arena": 196,
+    "updates": 1000,
+    "uptime_ms": 17496
+  },
+  "mujoco": "4.0.1",
+  "seconds": 11.3632118000005,
+  "frames": 3000,
+  "stages": [
+    {
+      "mode": 0,
+      "updates": 0,
+      "bias": -0.095481,
+      "firstDelta": 0.2545,
+      "rmseN": 0.32602697906768396,
+      "meanAbsCartLast2s": 0.1254053426243501,
+      "angleRmsDeg": 0.936629458087876,
+      "peakRad": 0.11951504029046209
+    },
+    {
+      "mode": 1,
+      "updates": 1000,
+      "bias": -0.214077,
+      "firstDelta": 0.2545,
+      "rmseN": 0.07164295659728173,
+      "meanAbsCartLast2s": 0.00030123043792261754,
+      "angleRmsDeg": 0.8344116633844709,
+      "peakRad": 0.11951504029046209
+    },
+    {
+      "mode": 2,
+      "updates": 1000,
+      "bias": -0.214077,
+      "firstDelta": -0.1569,
+      "rmseN": 0.08421828898760639,
+      "meanAbsCartLast2s": 0.009724292875369278,
+      "angleRmsDeg": 0.9064699505858429,
+      "peakRad": 0.11955702559982692
+    }
+  ],
+  "infer_us": {
+    "count": 3000,
+    "median": 74.13055555555556,
+    "p95": 74.52222222222223,
+    "mean": 74.17747407407407,
+    "maximum": 81.63055555555556
+  },
+  "sgd_us": {
+    "count": 1000,
+    "median": 3.7472222222222222,
+    "p95": 3.8055555555555554,
+    "mean": 3.7528277777777777,
+    "maximum": 3.9027777777777777
+  },
+  "rtt_ms": {
+    "count": 3000,
+    "median": 3.2567500000000003,
+    "p95": 3.8095,
+    "mean": 3.2490974666666665,
+    "maximum": 6.1995
+  },
+  "over_10ms": 0,
+  "trace_sha256": "fda18c689d9ba625753f9a9f64644dd5f66f27e49e5726f7d586d4581a866ca4"
+}
