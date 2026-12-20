@@ -1,0 +1,5 @@
+torch==2.6.0
+ncps==1.0.1
+numpy>=1.24
+unicorn==2.1.4
+pyelftools>=0.30
