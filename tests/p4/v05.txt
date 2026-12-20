@@ -1,0 +1,13 @@
+ESP32-P4 revision 103
+LiquidMCU benchmark cpu_MHz=360 T=8 N=101
+cached-zero P=578 scratch_B=4048 persistent_B=32 p50_us=1189.00 p95_us=1197.00 first=0.02237762 last=0.02065605
+weights_fnv32=70640517
+full P=578 scratch_B=2832 persistent_B=32 p50_us=1621.00 p95_us=1630.00 first=0.02237762 last=0.01934252
+cached P=578 scratch_B=4048 persistent_B=32 p50_us=1192.00 p95_us=1199.00 first=0.02237762 last=0.01934252
+readout P=18 scratch_B=192 persistent_B=32 p50_us=487.00 p95_us=488.00 first=0.02237762 last=0.02174410
+cell P=416 scratch_B=3400 persistent_B=32 p50_us=1076.00 p95_us=1084.00 first=0.02237762 last=0.02164046
+cell+readout P=434 scratch_B=3472 persistent_B=32 p50_us=1086.00 p95_us=1094.00 first=0.02237762 last=0.02036851
+clip P=578 scratch_B=4048 persistent_B=32 p50_us=1248.00 p95_us=1257.00 first=0.02237762 last=0.01973136
+momentum P=578 scratch_B=4048 persistent_B=2344 p50_us=1313.00 p95_us=1321.00 first=0.02237762 last=0.01813272
+adam P=578 scratch_B=4048 persistent_B=4664 p50_us=1815.00 p95_us=1822.00 first=0.02237762 last=0.00370160
+PASS window

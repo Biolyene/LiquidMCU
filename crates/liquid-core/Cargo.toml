@@ -1,0 +1,9 @@
+[package]
+name = "liquid-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+libm = { version = "0.2", default-features = false }

@@ -1,0 +1,5 @@
+ESP32-P4 revision 103
+LiquidMCU benchmark cpu_MHz=360 T=8 N=101
+v04-zero P=578 scratch_B=2832 persistent_B=0 p50_us=1979.00 p95_us=1986.00 first=0.02237762 last=0.02065605
+weights_fnv32=70640517
+PASS window

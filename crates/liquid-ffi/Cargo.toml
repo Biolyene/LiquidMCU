@@ -1,0 +1,18 @@
+[package]
+name = "liquid-ffi"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "liquidmcu"
+crate-type = ["staticlib"]
+test = false
+doctest = false
+
+[dependencies]
+liquid-core = { path = "../liquid-core" }
+
+[features]
+experiments = []
