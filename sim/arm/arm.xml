@@ -1,0 +1,65 @@
+<mujoco model="LiquidMCU | single arm">
+  <option timestep="0.002" integrator="RK4" gravity="0 0 -9.81"/>
+  <visual>
+    <global fovy="39"/>
+    <quality shadowsize="1024" offsamples="4"/>
+    <headlight ambient=".45 .48 .54" diffuse=".42 .45 .49" specular=".25 .25 .25"/>
+    <map znear=".008" zfar="30" fogstart="1.4" fogend="4"/>
+    <rgba haze=".054 .084 .137 1" fog=".055 .086 .14 1"/>
+  </visual>
+  <statistic center="0 0 1.18" extent="3"/>
+  <default><geom contype="0" conaffinity="0" material="steel"/></default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".10 .17 .27" rgb2=".027 .042 .075" width="256" height="1024"/>
+    <texture name="tile" type="2d" builtin="checker" mark="edge" rgb1=".082 .116 .165" rgb2=".076 .107 .15" markrgb=".17 .22 .28" width="512" height="512"/>
+    <material name="floor" texture="tile" texrepeat="1.3 1.3" texuniform="true" reflectance=".052"/>
+    <material name="steel" rgba=".27 .36 .48 1" shininess=".48" specular=".6"/>
+    <material name="dark" rgba=".058 .096 .153 1" shininess=".28"/>
+    <material name="ice" rgba=".72 .83 .95 1" specular=".65"/>
+    <material name="led" rgba=".04 .91 .83 1" emission=".48"/>
+    <material name="brass" rgba="1 .48 .052 1" shininess=".36"/>
+  </asset>
+  <worldbody>
+    <light pos="-2 -3 4" dir=".4 .55 -1" diffuse=".76 .72 .64" castshadow="true"/>
+    <light pos="2 1 3" dir="-.5 -.25 -1" diffuse=".42 .61 .82" castshadow="false"/>
+    <geom type="plane" size="0 0 .1" material="floor"/>
+    <geom type="box" pos="0 .38 1.24" size="2.32 .11 .122" material="dark"/>
+    <geom type="box" pos="0 .259 1.24" size="2.32 .02 .054"/>
+    <geom type="box" pos="0 .23 1.24" size="2.32 .01 .008" material="led"/>
+    <geom type="cylinder" fromto="-2.32 .21 1.35 2.32 .21 1.35" size=".023" material="ice"/>
+    <geom type="cylinder" fromto="-2.32 .21 1.13 2.32 .21 1.13" size=".023" material="ice"/>
+    <geom type="box" pos="-2.32 .38 .73" size=".093 .139 .72" material="steel"/>
+    <geom type="box" pos="-2.32 .23 .61" size=".05 .02 .48" material="dark"/>
+    <geom type="box" pos="-2.32 .29 .067" size=".23 .40 .067" material="dark"/>
+    <geom type="box" pos="-2.32 .22 1.24" size=".091 .06 .18" material="brass"/>
+    <geom type="box" pos="2.32 .38 .73" size=".093 .139 .72" material="steel"/>
+    <geom type="box" pos="2.32 .23 .61" size=".05 .02 .48" material="dark"/>
+    <geom type="box" pos="2.32 .29 .067" size=".23 .40 .067" material="dark"/>
+    <geom type="box" pos="2.32 .22 1.24" size=".091 .06 .18" material="brass"/>
+    <body name="cart" pos="0 0 1.24">
+      <joint name="rail" type="slide" axis="1 0 0" limited="true" range="-2 2" damping=".4"/>
+      <inertial pos="0 .16 0" mass="2" diaginertia=".04 .05 .04"/>
+      <geom type="box" pos="0 .172 0" size=".209 .067 .164" material="steel"/>
+      <geom type="box" pos="0 .099 0" size=".20 .016 .145" material="dark"/>
+      <geom type="box" pos="0 .078 .135" size=".195 .01 .012" material="led"/>
+      <geom type="box" pos="0 .078 -.135" size=".195 .01 .012" material="led"/>
+      <geom type="cylinder" fromto="0 .09 0 0 0 0" size=".087" material="ice"/>
+    <body name="arm" pos="0 0 0">
+      <inertial pos="0 0 -.48" mass="1" diaginertia=".0896 .0896 .003"/>
+      <joint name="hinge" type="hinge" axis="0 1 0" damping=".012"/>
+      <geom type="box" pos="0 0 -.4" size=".047 .03 .4" material="ice"/>
+      <geom type="box" pos="0 -.031 -.4" size=".029 .004 .35" material="dark"/>
+      <geom type="box" pos="0 -.037 -.4" size=".008 .003 .30" material="led"/>
+      <geom type="cylinder" fromto="0 .06 0 0 -.07 0" size=".115" material="dark"/>
+      <geom type="cylinder" fromto="0 -.07 0 0 -.079 0" size=".089" material="led"/>
+      <geom type="cylinder" fromto="0 -.079 0 0 -.092 0" size=".078"/>
+      <geom type="cylinder" fromto="0 -.092 0 0 -.101 0" size=".033" material="dark"/>
+      <geom type="cylinder" fromto="0 .065 -.80 0 -.065 -.80" size=".102" material="brass"/>
+      <geom type="cylinder" fromto="0 -.065 -.80 0 -.073 -.80" size=".067" material="dark"/>
+      <geom type="cylinder" fromto="0 -.073 -.80 0 -.08 -.80" size=".041" material="brass"/>
+      <site name="tip" pos="0 0 -.80" size=".001"/>
+    </body>
+    </body>
+  </worldbody>
+  <actuator><motor name="virtual" joint="rail" ctrlrange="-95 95"/></actuator>
+</mujoco>
